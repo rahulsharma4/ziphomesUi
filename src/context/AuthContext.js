@@ -14,7 +14,7 @@ function readTokenFromStorage() {
 }
 
 let tokenCache = null;
-let logoutReasonCache = null; // e.g. "expired"
+let logoutReasonCache = null;
 let hydrated = false;
 const subs = new Set();
 let lastSnapshot = null;
@@ -23,7 +23,6 @@ let isLoggingOut = false;
 function reasonPriority(reason) {
   const r = reason != null ? String(reason).trim().toLowerCase() : "";
   if (!r) return 0;
-  // Higher wins. Add new reasons here deliberately.
   if (r === "expired") return 3;
   if (r === "manual") return 2;
   return 1;
@@ -40,7 +39,7 @@ function emit() {
   for (const fn of subs) {
     try {
       fn();
-    } catch {}
+    } catch { }
   }
 }
 
@@ -91,7 +90,7 @@ export function login(token) {
   if (typeof window !== "undefined") {
     try {
       window.localStorage.setItem("token", t);
-    } catch {}
+    } catch { }
   }
   emit();
 }
@@ -112,7 +111,7 @@ export function logout({ reason } = {}) {
     if (typeof window !== "undefined") {
       try {
         window.localStorage.removeItem("token");
-      } catch {}
+      } catch { }
     }
     emit();
   } finally {
